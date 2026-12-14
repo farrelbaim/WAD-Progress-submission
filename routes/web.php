@@ -55,3 +55,8 @@ Route::get('/admin-test', function () {
     return 'Welcome to Admin Area!';
 })->middleware(['auth', 'role:admin']);
 
+Route::get('/api/public-bookings', function () {
+    return response()->json(
+        \App\Models\Booking::all(['id', 'duration'])
+    );
+});
